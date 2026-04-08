@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to MediVault — Access your secure medical records and AI-powered health insights.">
+    <title>Login — MediVault</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="brand-icon">🏥</div>
+                <h2>Welcome Back</h2>
+                <p>Sign in to access your medical vault</p>
+            </div>
+
+            <form id="login-form" autocomplete="on">
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('login-password', this)">👁</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;" id="login-btn">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="/register">Create one</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🔒';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁';
+            }
+        }
+
+        onReady(() => {
+            if (App.redirectIfAuth()) return;
+
+            document.getElementById('login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('login-btn');
+                btn.innerHTML = '<span class="spinner"></span> Signing in...';
+                btn.disabled = true;
+
+                try {
+                    const data = await App.api('/api/login', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            email: document.getElementById('login-email').value.trim(),
+                            password: document.getElementById('login-password').value
+                        })
+                    });
+
+                    App.setToken(data.token);
+                    App.setUser(data.user);
+                    Toast.show('Welcome back, ' + data.user.name + '!', 'success');
+
+                    setTimeout(() => {
+                        window.location.href = data.user.role === 'doctor'
+                            ? '/doctor/dashboard'
+                            : '/patient/dashboard';
+                    }, 500);
+                } catch (err) {
+                    Toast.show(err.message || 'Login failed', 'error');
+                    btn.innerHTML = 'Sign In';
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

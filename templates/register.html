@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your MediVault account — Join the patient-owned medical intelligence platform.">
+    <title>Register — MediVault</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card register-card">
+            <div class="auth-header">
+                <div class="brand-icon">🏥</div>
+                <h2>Create Account</h2>
+                <p>Join MediVault and own your medical data</p>
+            </div>
+
+            <form id="register-form" autocomplete="on">
+                <!-- Account Section -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Account Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" class="form-input" placeholder="Dr. Jane Smith" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="reg-password">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="reg-password" class="form-input" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
+                                <button type="button" class="password-toggle" onclick="togglePassword('reg-password', this)">👁</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">I am a...</label>
+                            <div class="role-selector">
+                                <div class="role-option active" data-role="patient" onclick="selectRole(this)">
+                                    <div class="role-icon">👤</div>
+                                    <div class="role-name">Patient</div>
+                                </div>
+                                <div class="role-option" data-role="doctor" onclick="selectRole(this)">
+                                    <div class="role-icon">🩺</div>
+                                    <div class="role-name">Doctor</div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="reg-role" value="patient">
+                        </div>
+                    </div>
+
+                    <div id="doctor-fields" class="emergency-profile-section hidden">
+                        <div class="section-header-box">
+                            <span class="section-icon">🏥</span>
+                            <div>
+                                <h3 class="section-title">Clinic Information</h3>
+                                <p class="section-desc">Doctors should provide the primary clinic address used for appointments and patient visits.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="reg-clinic-address">Clinical Address</label>
+                            <textarea id="reg-clinic-address" class="form-input" rows="3" placeholder="Clinic name, street, city, state, and postal code"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Medical Profile Fields (Patients Only) -->
+                <div id="emergency-profile-fields" class="emergency-profile-section">
+                    <div class="section-header-box">
+                        <span class="section-icon">🚑</span>
+                        <div>
+                            <h3 class="section-title">Emergency Medical Profile</h3>
+                            <p class="section-desc">This information helps in medical emergencies. You can update it later.</p>
+                        </div>
+                    </div>
+
+                    <!-- Personal Info Grid -->
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="form-label" for="reg-full-name">Full Name</label>
+                            <input type="text" id="reg-full-name" class="form-input" placeholder="Your full legal name" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-unique-id">Government/National ID</label>
+                            <input type="text" id="reg-unique-id" class="form-input" placeholder="ID number">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-mobile">Mobile Number</label>
+                            <input type="tel" id="reg-mobile" class="form-input" placeholder="+1 234 567 8900" autocomplete="tel">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="form-label" for="reg-gender">Gender</label>
+                            <select id="reg-gender" class="form-input">
+                                <option value="">Select...</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-age">Age</label>
+                            <input type="number" id="reg-age" class="form-input" placeholder="Years" min="0" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="reg-blood-group">Blood Group</label>
+                            <select id="reg-blood-group" class="form-input">
+                                <option value="">Select...</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Allergies</label>
+                        <textarea id="reg-allergies" class="form-input" rows="2" placeholder="List any allergies (medications, foods, environmental). Separate with commas."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Chronic/Prolonged Conditions</label>
+                        <textarea id="reg-chronic" class="form-input" rows="2" placeholder="Diabetes, hypertension, asthma, etc. Separate with commas."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Current Medications</label>
+                        <textarea id="reg-medications" class="form-input" rows="2" placeholder="List ongoing medications. Separate with commas."></textarea>
+                    </div>
+
+                    <!-- Emergency Contact Subsection -->
+                    <div class="subsection-box">
+                        <h4 class="subsection-title">Emergency Contact</h4>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="reg-emergency-name">Contact Name</label>
+                                <input type="text" id="reg-emergency-name" class="form-input" placeholder="Full name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="reg-emergency-phone">Contact Phone</label>
+                                <input type="tel" id="reg-emergency-phone" class="form-input" placeholder="+1 234 567 8900">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="reg-primary-doctor">Primary Care Doctor</label>
+                            <input type="text" id="reg-primary-doctor" class="form-input" placeholder="Dr. Name and contact (optional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="reg-notes">Additional Medical Notes</label>
+                            <textarea id="reg-notes" class="form-input" rows="2" placeholder="Any other critical medical information"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="register-btn">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-loading" style="display: none;">
+                            <span class="spinner"></span> Creating account...
+                        </span>
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="/login">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🔒';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁';
+            }
+        }
+
+        function selectRole(el) {
+            document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('active'));
+            el.classList.add('active');
+            const role = el.dataset.role;
+            document.getElementById('reg-role').value = role;
+            const emergencySection = document.getElementById('emergency-profile-fields');
+            const doctorSection = document.getElementById('doctor-fields');
+            const clinicAddressInput = document.getElementById('reg-clinic-address');
+            if (role === 'patient') {
+                emergencySection.classList.remove('hidden');
+                doctorSection.classList.add('hidden');
+                clinicAddressInput.required = false;
+            } else {
+                emergencySection.classList.add('hidden');
+                doctorSection.classList.remove('hidden');
+                clinicAddressInput.required = true;
+            }
+        }
+
+        onReady(() => {
+            if (App.redirectIfAuth()) return;
+
+            document.getElementById('register-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('register-btn');
+                btn.classList.add('is-loading');
+                btn.disabled = true;
+
+                try {
+                    const role = document.getElementById('reg-role').value;
+                    const payload = {
+                        name: document.getElementById('reg-name').value.trim(),
+                        email: document.getElementById('reg-email').value.trim(),
+                        password: document.getElementById('reg-password').value,
+                        role: role
+                    };
+
+                    // Add emergency profile data for patients
+                    if (role === 'patient') {
+                        const allergiesText = document.getElementById('reg-allergies').value.trim();
+                        const chronicText = document.getElementById('reg-chronic').value.trim();
+                        const medicationsText = document.getElementById('reg-medications').value.trim();
+                        const notesText = document.getElementById('reg-notes').value.trim();
+
+                        payload.full_name = document.getElementById('reg-full-name').value.trim() || payload.name;
+                        payload.unique_id = document.getElementById('reg-unique-id').value.trim();
+                        payload.mobile_number = document.getElementById('reg-mobile').value.trim();
+                        payload.gender = document.getElementById('reg-gender').value;
+                        payload.age = document.getElementById('reg-age').value ? parseInt(document.getElementById('reg-age').value) : null;
+                        payload.blood_group = document.getElementById('reg-blood-group').value;
+                        payload.allergies = allergiesText ? allergiesText.split(',').map(s => s.trim()).filter(s => s) : [];
+                        payload.chronic_conditions = chronicText ? chronicText.split(',').map(s => s.trim()).filter(s => s) : [];
+                        payload.current_medications = medicationsText ? medicationsText.split(',').map(s => s.trim()).filter(s => s) : [];
+                        payload.emergency_contact_name = document.getElementById('reg-emergency-name').value.trim();
+                        payload.emergency_contact_phone = document.getElementById('reg-emergency-phone').value.trim();
+                        payload.primary_care_doctor = document.getElementById('reg-primary-doctor').value.trim();
+                        payload.medical_notes = notesText;
+                    } else {
+                        payload.clinic_address = document.getElementById('reg-clinic-address').value.trim();
+                    }
+
+                    const data = await App.api('/api/register', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+
+                    App.setToken(data.token);
+                    App.setUser(data.user);
+                    Toast.show('Account created! Welcome, ' + data.user.name, 'success');
+                    // Don't reset button - redirecting anyway
+                } catch (err) {
+                    Toast.show(err.message || 'Registration failed', 'error');
+                    btn.classList.remove('is-loading');
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

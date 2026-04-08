@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patient Dashboard — View your medical timeline, import records via QR, and access AI-powered health insights.">
+    <title>Patient Dashboard — MediVault</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/patient/dashboard" class="navbar-brand">
+                <div class="brand-icon">🏥</div>
+                MediVault
+            </a>
+            <ul class="navbar-nav">
+                <li><span style="color: var(--text-secondary); font-size: 0.85rem;">👋 <span id="nav-user-name">Patient</span></span></li>
+                <li><a href="#" data-logout class="btn btn-ghost btn-sm">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="patient-dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>👤 My Medical Vault</h1>
+                <p>Your health records, stored securely on your device.</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon teal">📋</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="stat-total-records">0</div>
+                        <div class="stat-label">Total Records</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">📅</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="stat-last-visit" style="font-size: 1rem;">—</div>
+                        <div class="stat-label">Last Visit</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pink">👨‍⚕️</div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="stat-doctors">0</div>
+                        <div class="stat-label">Doctors</div>
+                    </div>
+                </div>
+                <div class="stat-card" style="cursor: pointer;" id="start-scan-btn">
+                    <div class="stat-icon blue">📷</div>
+                    <div class="stat-info">
+                        <div class="stat-number" style="font-size: 1rem; color: var(--info);">Scan QR</div>
+                        <div class="stat-label">Import Record</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 12px; margin: 24px 0; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="document.getElementById('scan-modal').classList.add('active'); startQRScanner();">
+                    📷 Scan QR Code
+                </button>
+                <a href="/patient/book-appointment" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                    Book Appointment
+                </a>
+                <button class="btn btn-secondary" id="manual-import-btn">
+                    📋 Paste QR Data
+                </button>
+                <button class="btn btn-primary" id="share-all-qr-btn">
+                    📱 Share My Records (QR)
+                </button>
+                <a href="/emergency-profile" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                    🚑 Emergency Profile
+                </a>
+            </div>
+
+            <!-- Timeline Section -->
+            <div class="dashboard-grid">
+                <div>
+                    <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: var(--primary);">📊</span> Medical Timeline
+                    </h3>
+                    <div id="timeline-container">
+                        <div class="skeleton" style="height: 100px; margin-bottom: 16px;"></div>
+                        <div class="skeleton" style="height: 100px; margin-bottom: 16px;"></div>
+                    </div>
+
+                    <div class="card" style="margin-top: 32px;">
+                        <div class="card-header">
+                            <h3 class="card-title">Medical Checkups</h3>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button class="btn btn-primary btn-sm" type="button" onclick="openCheckupScanModal()">
+                                    Scan Checkup QR
+                                </button>
+                                <a href="/patient/checkups" class="btn btn-secondary btn-sm" style="text-decoration: none;">Open Checkups</a>
+                            </div>
+                        </div>
+                        <div id="checkups-preview-container">
+                            <p style="color: var(--text-muted); text-align: center; padding: 20px;">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Logs -->
+                <div class="card" style="margin-top: 32px;">
+                    <div class="card-header">
+                        <h3 class="card-title">📜 Sharing History</h3>
+                    </div>
+                    <div id="audit-logs-container">
+                        <p style="color: var(--text-muted); text-align: center; padding: 20px;">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Scanner Modal -->
+    <div class="modal-overlay" id="scan-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📷 Scan QR Code</h3>
+                <button class="modal-close" id="close-scan-modal">✕</button>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px;">
+                Point your camera at the QR code, or upload an image file.
+            </p>
+            <div style="margin-bottom: 16px; text-align: center;">
+                <input type="file" id="qr-file-input" accept="image/*" style="display: none;" />
+                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('qr-file-input').click()">📁 Upload QR Image</button>
+            </div>
+            <div class="scanner-container">
+                <div id="qr-scanner" style="width: 100%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manual Import Modal -->
+    <div class="modal-overlay" id="import-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📋 Import Record Data</h3>
+                <button class="modal-close" id="close-import-modal">✕</button>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px;">
+                Paste the encrypted QR data below to import a medical record.
+            </p>
+            <div class="form-group">
+                <textarea id="import-data-text" class="form-textarea" rows="6" placeholder="Paste QR data here..."></textarea>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" id="import-data-btn">
+                Import Record
+            </button>
+        </div>
+    </div>
+
+    <!-- Share All Records QR Modal -->
+    <div class="modal-overlay" id="share-all-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📱 Share All My Records</h3>
+                <button class="modal-close" id="close-share-all-modal">✕</button>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px;">
+                Generate a QR code containing all your medical records. Doctors can scan this to receive your complete medical history.
+            </p>
+            <div id="share-all-qr-container" style="display: flex; justify-content: center; margin: 20px 0;">
+                <p style="color: var(--text-muted);">Click the button below to generate QR code</p>
+            </div>
+            <div style="display: flex; gap: 12px; margin-top: 16px;">
+                <button class="btn btn-primary" id="generate-all-qr-btn" style="flex: 1;">
+                    🔐 Generate QR Code
+                </button>
+                <button class="btn btn-secondary" id="download-all-qr-btn" style="flex: 1;" disabled>
+                    ⬇ Download QR
+                </button>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 12px; text-align: center;">
+                ⚠️ Only share this QR code with trusted healthcare providers.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>MediVault POMIS — All data stored locally on your device. 🔐</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/crypto.js"></script>
+    <script src="/static/js/db.js"></script>
+    <script src="/static/js/qr.js"></script>
+    <script src="/static/js/ai.js"></script>
+    <script src="/static/js/patient.js"></script>
+</body>
+</html>

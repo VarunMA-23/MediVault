@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Emergency Medical Profile — Your critical health information for emergencies.">
+    <title>Emergency Profile — MediVault</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/patient/dashboard" class="navbar-brand">
+                <div class="brand-icon">🏥</div>
+                MediVault
+            </a>
+            <ul class="navbar-nav">
+                <li><span style="color: var(--text-secondary); font-size: 0.85rem;">👋 <span id="nav-user-name">Patient</span></span></li>
+                <li><a href="#" data-logout class="btn btn-ghost btn-sm">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Emergency Profile Page -->
+    <div class="container" style="max-width: 800px; margin-top: 40px; padding-bottom: 60px;">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">🚑 Emergency Medical Profile</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Critical health information for emergency situations. Keep this updated.
+                </p>
+            </div>
+
+            <div class="card-body">
+                <form id="emergency-profile-form">
+                    <!-- Basic Info Section -->
+                    <h3 class="section-title">Personal Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="full-name">Full Name</label>
+                            <input type="text" id="full-name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="unique-id">Government/National ID</label>
+                            <input type="text" id="unique-id" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="mobile-number">Mobile Number</label>
+                            <input type="tel" id="mobile-number" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="gender">Gender</label>
+                            <select id="gender" class="form-input">
+                                <option value="">Select...</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="age">Age</label>
+                            <input type="number" id="age" class="form-input" min="0" max="120">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="blood-group">Blood Group</label>
+                            <select id="blood-group" class="form-input">
+                                <option value="">Select...</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Medical Information Section -->
+                    <h3 class="section-title">Medical Information</h3>
+
+                    <div class="form-group">
+                        <label class="form-label" for="allergies">Allergies</label>
+                        <textarea id="allergies" class="form-input" rows="2" placeholder="List allergies (medications, foods, environmental). Separate with commas."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="chronic-conditions">Chronic/Prolonged Conditions</label>
+                        <textarea id="chronic-conditions" class="form-input" rows="2" placeholder="Diabetes, hypertension, asthma, etc. Separate with commas."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="current-medications">Current Medications</label>
+                        <textarea id="current-medications" class="form-input" rows="2" placeholder="List ongoing medications. Separate with commas."></textarea>
+                    </div>
+
+                    <!-- Emergency Contact Section -->
+                    <h3 class="section-title">Emergency Contact</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="emergency-contact-name">Contact Name</label>
+                            <input type="text" id="emergency-contact-name" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="emergency-contact-phone">Contact Phone</label>
+                            <input type="tel" id="emergency-contact-phone" class="form-input">
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="form-group">
+                        <label class="form-label" for="primary-care-doctor">Primary Care Doctor</label>
+                        <input type="text" id="primary-care-doctor" class="form-input" placeholder="Dr. Name and contact">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="medical-notes">Additional Medical Notes</label>
+                        <textarea id="medical-notes" class="form-input" rows="3" placeholder="Any other critical medical information"></textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button type="submit" class="btn btn-primary" id="save-profile-btn">
+                            💾 Save Profile
+                        </button>
+                        <a href="/patient/dashboard" class="btn btn-secondary">
+                            ← Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Read-only view for doctors -->
+                <div id="doctor-view-notice" style="display: none; text-align: center; padding: 20px;">
+                    <p style="color: var(--warning); font-size: 1.1rem;">📋 This is a read-only view of the patient's emergency profile.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Card Preview -->
+        <div class="card" style="margin-top: 24px; background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(234, 179, 8, 0.1)); border: 1px solid rgba(220, 38, 38, 0.3);">
+            <div class="card-header">
+                <h3 class="card-title" style="color: var(--danger);">🚨 Emergency Card Preview</h3>
+            </div>
+            <div class="card-body">
+                <div id="emergency-card-preview" style="text-align: center; padding: 20px;">
+                    <p style="color: var(--text-muted);">Fill in your profile to see the emergency card preview.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/app.js"></script>
+    <script>
+        // Parse comma-separated text to array
+        function parseList(text) {
+            if (!text || !text.trim()) return [];
+            return text.split(',').map(s => s.trim()).filter(s => s);
+        }
+
+        // Convert array to comma-separated string for textarea
+        function joinList(arr) {
+            if (!arr || !Array.isArray(arr)) return '';
+            return arr.join(', ');
+        }
+
+        // Update emergency card preview
+        function updatePreview(profile) {
+            const previewEl = document.getElementById('emergency-card-preview');
+            if (!profile || !profile.full_name) {
+                previewEl.innerHTML = '<p style="color: var(--text-muted);">Fill in your profile to see the emergency card preview.</p>';
+                return;
+            }
+
+            const allergies = profile.allergies && profile.allergies.length > 0 ? profile.allergies.join(', ') : 'None listed';
+            const conditions = profile.chronic_conditions && profile.chronic_conditions.length > 0 ? profile.chronic_conditions.join(', ') : 'None listed';
+            const bloodGroup = profile.blood_group || 'Unknown';
+
+            previewEl.innerHTML = `
+                <div style="background: rgba(220, 38, 38, 0.1); border: 2px solid var(--danger); border-radius: 12px; padding: 20px; max-width: 400px; margin: 0 auto;">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--danger); margin-bottom: 12px;">🚨 EMERGENCY MEDICAL ID</div>
+                    <div style="text-align: left; font-size: 0.9rem;">
+                        <p><strong>Name:</strong> ${profile.full_name}</p>
+                        <p><strong>Blood Group:</strong> <span style="color: var(--danger); font-weight: bold;">${bloodGroup}</span></p>
+                        <p><strong>Age:</strong> ${profile.age || 'N/A'} | <strong>Gender:</strong> ${profile.gender || 'N/A'}</p>
+                        <p><strong>Mobile:</strong> ${profile.mobile_number || 'N/A'}</p>
+                        <p><strong>Allergies:</strong> ${allergies}</p>
+                        <p><strong>Conditions:</strong> ${conditions}</p>
+                        ${profile.emergency_contact_name ? `<p><strong>Emergency Contact:</strong> ${profile.emergency_contact_name} (${profile.emergency_contact_phone || 'N/A'})</p>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        onReady(() => {
+            const user = App.getUser();
+            if (!user) {
+                window.location.href = '/login';
+                return;
+            }
+
+            document.getElementById('nav-user-name').textContent = user.name;
+
+            // Check if doctor (read-only view)
+            const isDoctor = user.role === 'doctor';
+            if (isDoctor) {
+                document.getElementById('doctor-view-notice').style.display = 'block';
+                document.getElementById('save-profile-btn').style.display = 'none';
+                // Disable all form fields
+                document.querySelectorAll('#emergency-profile-form input, #emergency-profile-form textarea, #emergency-profile-form select')
+                    .forEach(el => el.disabled = true);
+            }
+
+            // Load emergency profile
+            async function loadProfile() {
+                try {
+                    // For doctors, they need to fetch a patient's profile
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const patientId = urlParams.get('patient_id');
+                    const fetchUrl = patientId ? `/api/emergency-profile/${patientId}` : '/api/emergency-profile';
+
+                    const data = await App.api(fetchUrl);
+                    if (data && data.profile) {
+                        const profile = data.profile;
+                        document.getElementById('full-name').value = profile.full_name || '';
+                        document.getElementById('unique-id').value = profile.unique_id || '';
+                        document.getElementById('mobile-number').value = profile.mobile_number || '';
+                        document.getElementById('gender').value = profile.gender || '';
+                        document.getElementById('age').value = profile.age || '';
+                        document.getElementById('blood-group').value = profile.blood_group || '';
+                        document.getElementById('allergies').value = joinList(profile.allergies);
+                        document.getElementById('chronic-conditions').value = joinList(profile.chronic_conditions);
+                        document.getElementById('current-medications').value = joinList(profile.current_medications);
+                        document.getElementById('emergency-contact-name').value = profile.emergency_contact_name || '';
+                        document.getElementById('emergency-contact-phone').value = profile.emergency_contact_phone || '';
+                        document.getElementById('primary-care-doctor').value = profile.primary_care_doctor || '';
+                        document.getElementById('medical-notes').value = profile.medical_notes || '';
+
+                        updatePreview(profile);
+                    }
+                } catch (err) {
+                    if (err.message && err.message.includes('404')) {
+                        Toast.show('No emergency profile found. Create one now.', 'info');
+                    } else {
+                        Toast.show(err.message || 'Failed to load profile', 'error');
+                    }
+                }
+            }
+
+            loadProfile();
+
+            // Save profile (patients only)
+            if (!isDoctor) {
+                document.getElementById('emergency-profile-form').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const btn = document.getElementById('save-profile-btn');
+                    btn.disabled = true;
+                    btn.innerHTML = '<span class="spinner"></span> Saving...';
+
+                    try {
+                        const profileData = {
+                            full_name: document.getElementById('full-name').value.trim(),
+                            unique_id: document.getElementById('unique-id').value.trim(),
+                            mobile_number: document.getElementById('mobile-number').value.trim(),
+                            gender: document.getElementById('gender').value,
+                            age: document.getElementById('age').value ? parseInt(document.getElementById('age').value) : null,
+                            blood_group: document.getElementById('blood-group').value,
+                            allergies: parseList(document.getElementById('allergies').value),
+                            chronic_conditions: parseList(document.getElementById('chronic-conditions').value),
+                            current_medications: parseList(document.getElementById('current-medications').value),
+                            emergency_contact_name: document.getElementById('emergency-contact-name').value.trim(),
+                            emergency_contact_phone: document.getElementById('emergency-contact-phone').value.trim(),
+                            primary_care_doctor: document.getElementById('primary-care-doctor').value.trim(),
+                            medical_notes: document.getElementById('medical-notes').value.trim()
+                        };
+
+                        await App.api('/api/emergency-profile', {
+                            method: 'PUT',
+                            body: JSON.stringify(profileData)
+                        });
+
+                        Toast.show('Emergency profile saved successfully!', 'success');
+                        updatePreview(profileData);
+                    } catch (err) {
+                        Toast.show(err.message || 'Failed to save profile', 'error');
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerHTML = '💾 Save Profile';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

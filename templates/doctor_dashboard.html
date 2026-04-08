@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Doctor Dashboard — Create encrypted medical records and generate QR codes for patients.">
+    <title>Doctor Dashboard — MediVault</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/doctor/dashboard" class="navbar-brand">
+                <div class="brand-icon">🏥</div>
+                MediVault
+            </a>
+            <ul class="navbar-nav">
+                <li><span style="color: var(--text-secondary); font-size: 0.85rem;">👋 <span id="nav-user-name">Doctor</span></span></li>
+                <li><a href="#" data-logout class="btn btn-ghost btn-sm">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="doctor-dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>🩺 Doctor Dashboard</h1>
+                <p>Create structured medical records and generate QR codes for secure patient transfer.</p>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary" id="show-record-form-btn">New Medical Record</button>
+                <button type="button" class="btn btn-secondary" id="show-checkup-form-btn">New Medical Checkup</button>
+            </div>
+
+            <!-- Medical Record Form -->
+            <div class="doctor-form-card" id="medical-record-card">
+                <div class="card-header">
+                    <h3 class="card-title">📝 New Medical Record</h3>
+                    <button type="button" class="btn btn-ghost btn-sm" id="reset-form">↻ Reset</button>
+                </div>
+
+                <form id="medical-record-form">
+                    <!-- Patient Info & Date -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="patient-name">Patient Name / ID</label>
+                            <input type="text" id="patient-name" class="form-input" placeholder="Enter patient name or ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="record-date">Date</label>
+                            <input type="date" id="record-date" class="form-input">
+                        </div>
+                    </div>
+
+                    <!-- Diagnosis -->
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis">Diagnosis</label>
+                        <input type="text" id="diagnosis" class="form-input" placeholder="e.g., Hypertension Stage 1, Type 2 Diabetes" required>
+                    </div>
+
+                    <!-- Symptoms -->
+                    <div class="form-group">
+                        <label class="form-label" for="symptoms">Symptoms</label>
+                        <textarea id="symptoms" class="form-textarea" placeholder="Describe the symptoms presented by the patient..." rows="3"></textarea>
+                    </div>
+
+                    <!-- Medications -->
+                    <div class="form-group">
+                        <label class="form-label">Medications</label>
+                        <div id="medications-container">
+                            <div class="med-row">
+                                <div class="form-group">
+                                    <input type="text" class="form-input med-name" placeholder="Medication name">
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-input med-dose" placeholder="Dosage">
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-input med-duration" placeholder="Duration">
+                                </div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <button type="button" class="add-med-btn" id="add-medication-btn">
+                            + Add Medication
+                        </button>
+                    </div>
+
+                    <!-- Blood Reports -->
+                    <div class="form-group">
+                        <label class="form-label">Blood Report Values</label>
+                        <div id="blood-reports-container">
+                            <!-- Dynamic blood report rows will be added here -->
+                        </div>
+                        <button type="button" class="add-med-btn" id="add-blood-btn">
+                            + Add Blood Test Value
+                        </button>
+                        <p class="form-hint">Add individual test values like Hemoglobin, Glucose, Cholesterol, etc.</p>
+                    </div>
+
+                    <!-- Scan/Test Notes -->
+                    <div class="form-group">
+                        <label class="form-label" for="scan-notes">Scan / Test Notes</label>
+                        <textarea id="scan-notes" class="form-textarea" placeholder="X-ray findings, MRI notes, ultrasound observations..." rows="3"></textarea>
+                    </div>
+
+                    <!-- Observations -->
+                    <div class="form-group">
+                        <label class="form-label" for="observations">Doctor's Observations</label>
+                        <textarea id="observations" class="form-textarea" placeholder="Your clinical observations, notes, and recommendations..." rows="3"></textarea>
+                    </div>
+
+                    <!-- Submit -->
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button type="submit" class="btn btn-primary btn-lg" style="flex: 1;">
+                            📱 Generate QR Code
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="doctor-form-card" id="medical-checkup-card" style="margin-top: 24px; display: none;">
+                <div class="card-header">
+                    <h3 class="card-title">Medical Checkup Analysis</h3>
+                    <button type="button" class="btn btn-ghost btn-sm" id="reset-checkup-form">Reset</button>
+                </div>
+
+                <form id="medical-checkup-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="checkup-patient-name">Patient Name / ID</label>
+                            <input type="text" id="checkup-patient-name" class="form-input" placeholder="Enter patient name or ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="checkup-date">Date</label>
+                            <input type="date" id="checkup-date" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkup-title">Checkup Title</label>
+                        <input type="text" id="checkup-title" class="form-input" placeholder="e.g., Annual wellness checkup" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="checkup-height">Height</label>
+                            <input type="text" id="checkup-height" class="form-input" placeholder="e.g., 170 cm">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="checkup-weight">Weight</label>
+                            <input type="text" id="checkup-weight" class="form-input" placeholder="e.g., 68 kg">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="checkup-bp">Blood Pressure</label>
+                            <input type="text" id="checkup-bp" class="form-input" placeholder="e.g., 120/80 mmHg">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="checkup-pulse">Pulse</label>
+                            <input type="text" id="checkup-pulse" class="form-input" placeholder="e.g., 72 bpm">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkup-blood-sugar">Blood Sugar</label>
+                        <input type="text" id="checkup-blood-sugar" class="form-input" placeholder="e.g., 98 mg/dL">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkup-summary">Checkup Summary</label>
+                        <textarea id="checkup-summary" class="form-textarea" placeholder="Overall health summary and notable findings..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkup-analysis">Medical Analysis</label>
+                        <textarea id="checkup-analysis" class="form-textarea" placeholder="Clinical analysis of the checkup..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkup-recommendations">Recommendations</label>
+                        <textarea id="checkup-recommendations" class="form-textarea" placeholder="Recommended next steps, lifestyle guidance, further tests..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkup-followup">Follow-up Date / Notes</label>
+                        <input type="text" id="checkup-followup" class="form-input" placeholder="e.g., Recheck after 3 months">
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button type="submit" class="btn btn-primary btn-lg" style="flex: 1;">
+                            Generate Checkup QR
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Receive Medical Records Section -->
+            <div class="doctor-form-card" style="margin-top: 24px;">
+                <div class="card-header">
+                    <h3 class="card-title">📥 Receive Medical Record from Patient</h3>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                    Scan the QR code from the patient's device or upload a saved QR image to receive their medical history.
+                </p>
+
+                <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+                    <button type="button" class="btn btn-primary" id="btn-scan-camera">
+                        📷 Scan with Camera
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-upload-qr">
+                        📁 Upload QR Image
+                    </button>
+                    <input type="file" id="qr-file-input" accept="image/*" style="display: none;" />
+                </div>
+
+                <!-- Camera Scanner Area -->
+                <div id="camera-scanner-container" style="display: none; margin-top: 16px;">
+                    <div id="qr-scanner" style="background: #000; border-radius: 8px; overflow: hidden;"></div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-stop-scan" style="margin-top: 12px;">
+                        Stop Camera
+                    </button>
+                </div>
+
+                <!-- Received Record Display -->
+                <div id="received-record-container" style="display: none; margin-top: 20px; padding: 20px; background: rgba(124, 58, 237, 0.1); border: 1px solid var(--primary); border-radius: 8px;">
+                    <h4 style="color: var(--primary); margin-bottom: 12px;">✅ Received Medical Record</h4>
+                    <div id="received-record-content"></div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-received" style="margin-top: 12px;">
+                        Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Modal -->
+    <div class="modal-overlay" id="qr-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📱 Medical Record QR Code</h3>
+                <button class="modal-close" id="close-qr-modal">✕</button>
+            </div>
+            <div class="qr-display">
+                <div id="qr-image">
+                    <!-- QR code will be rendered here -->
+                </div>
+                <p class="qr-instructions" style="margin-top: 16px;">
+                    Patient should scan this QR code using their MediVault app to import the medical record.
+                    <br><br>
+                    <strong>⚠️ This data is encrypted.</strong> Only the patient's device can read it.
+                </p>
+                <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px;">
+                    <button class="btn btn-primary" id="download-qr">⬇ Download QR</button>
+                    <button class="btn btn-secondary" id="close-qr-modal-2" onclick="document.getElementById('qr-modal').classList.remove('active')">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>MediVault POMIS — No patient data is stored on this server.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/crypto.js"></script>
+    <script src="/static/js/qr.js"></script>
+    <script src="/static/js/doctor.js"></script>
+</body>
+</html>

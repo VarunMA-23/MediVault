@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book an appointment in MediVault and receive a token for the live queue.">
+    <title>Book Appointment - MediVault</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .appointment-page {
+            padding: 120px 0 72px;
+        }
+
+        .appointment-layout,
+        .appointment-track-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .appointment-tabs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 24px 0;
+        }
+
+        .appointment-tab {
+            min-width: 150px;
+        }
+
+        .appointment-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--text-inverse);
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .appointment-view {
+            display: none;
+        }
+
+        .appointment-view.active {
+            display: block;
+            animation: fadeSlideUp 0.35s var(--ease-out);
+        }
+
+        .appointment-map {
+            min-height: 320px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background:
+                radial-gradient(circle at top left, rgba(14, 165, 233, 0.12), transparent 35%),
+                radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.12), transparent 35%),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(244, 246, 250, 0.98));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .appointment-map-copy {
+            max-width: 320px;
+        }
+
+        .appointment-map-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.5rem;
+        }
+
+        .appointment-token-card {
+            margin-top: 24px;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.06), rgba(16, 185, 129, 0.05));
+        }
+
+        .appointment-token-grid {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .appointment-token-number {
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            text-align: center;
+        }
+
+        .appointment-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .appointment-stat {
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .appointment-stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .appointment-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        .appointment-actions,
+        .track-search-row,
+        .location-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .doctor-picker {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .location-display {
+            flex: 1;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            color: var(--text-secondary);
+        }
+
+        .appointment-info-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .appointment-info-item {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+        }
+
+        .appointment-advice {
+            margin-top: 16px;
+            padding: 16px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.18);
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .appointment-advice strong {
+            color: var(--text-primary);
+        }
+
+        .appointment-status,
+        .mq-status-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .appointment-status.waiting,
+        .mq-status-chip.waiting {
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--warning);
+        }
+
+        .appointment-status.in-progress,
+        .mq-status-chip.in-progress {
+            background: rgba(14, 165, 233, 0.12);
+            color: var(--primary);
+        }
+
+        .appointment-status.done,
+        .mq-status-chip.done {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--success);
+        }
+
+        .appointment-hidden,
+        .mq-hidden {
+            display: none !important;
+        }
+
+        .appointment-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .appointment-table th,
+        .appointment-table td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .appointment-table th {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .appointment-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 36px 0;
+        }
+
+        @media (max-width: 900px) {
+            .appointment-layout,
+            .appointment-track-layout,
+            .appointment-token-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .appointment-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .appointment-actions,
+            .track-search-row,
+            .location-row {
+                flex-direction: column;
+            }
+
+            .appointment-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .appointment-tab {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="/patient/dashboard" class="navbar-brand">
+                <div class="brand-icon">🏥</div>
+                MediVault
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/patient/dashboard">Dashboard</a></li>
+                <li><span style="color: var(--text-secondary); font-size: 0.85rem;" id="mq-live-count">0 waiting</span></li>
+                <li><a href="/patient/book-appointment" class="btn btn-primary btn-sm">Book Appointment</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="appointment-page">
+        <div class="container">
+            <div class="dashboard-header" style="margin-bottom: 24px;">
+                <h1>Book Appointment</h1>
+                <p>Use the MediQueue flow inside the MediVault layout to generate and track your token.</p>
+            </div>
+
+            <div class="appointment-tabs">
+                <button class="btn btn-primary appointment-tab mq-nav-btn active" data-view="join" type="button">Book Appointment</button>
+                <button class="btn btn-secondary appointment-tab mq-nav-btn" data-view="track" type="button">Track Token</button>
+                <button class="btn btn-secondary appointment-tab mq-nav-btn" data-view="live" type="button">Live Queue</button>
+            </div>
+
+            <section class="appointment-view active mq-view" id="mq-view-join">
+                <div class="appointment-layout">
+                    <div class="card card-elevated">
+                        <div class="card-header">
+                            <h3 class="card-title">Generate Queue Token</h3>
+                        </div>
+
+                        <form id="mq-join-form">
+                            <div class="form-group">
+                                <label class="form-label" for="mq-doctor-search">Search Doctor</label>
+                                <div class="doctor-picker">
+                                    <input type="text" id="mq-doctor-search" class="form-input" placeholder="Type doctor name, email, or clinic address">
+                                    <select id="mq-doctor-select" class="form-select">
+                                        <option value="">Loading doctors...</option>
+                                    </select>
+                                </div>
+                                <div class="form-hint" id="mq-doctor-help">Search and select a doctor to calculate token and waiting time for that clinic.</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="mq-patient-name">Full Name</label>
+                                <input type="text" id="mq-patient-name" class="form-input" placeholder="e.g. Priya Sharma" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="mq-appointment-reason">Visit Reason</label>
+                                <input type="text" id="mq-appointment-reason" class="form-input" placeholder="e.g. Follow-up consultation">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Your Location</label>
+                                <div class="location-row">
+                                    <div class="location-display">
+                                        <span id="mq-loc-text">Not yet captured</span>
+                                    </div>
+                                    <button type="button" class="btn btn-secondary" id="mq-btn-locate">Locate Me</button>
+                                </div>
+                                <div class="form-hint" id="mq-location-meta"></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" id="mq-btn-submit" disabled>
+                                <span class="mq-btn-text">Generate Token</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Clinic Overview</h3>
+                        </div>
+                        <div class="appointment-map">
+                            <div class="appointment-map-copy">
+                                <div class="appointment-map-icon">📍</div>
+                                <h3 id="mq-clinic-name" style="margin-bottom: 8px;">Select a doctor</h3>
+                                <p id="mq-clinic-address" style="color: var(--text-secondary); margin-bottom: 16px;">Choose a doctor from the search and dropdown to load clinic-specific token details.</p>
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Queue position, wait time, and token numbers are calculated separately for each doctor based on the selected clinic.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card appointment-token-card appointment-hidden" id="mq-token-result">
+                    <div class="appointment-token-grid">
+                        <div>
+                            <div class="form-label" style="text-align: center;">Your Token</div>
+                            <div class="appointment-token-number" id="mq-result-token-num">#1</div>
+                        </div>
+                        <div>
+                            <div class="appointment-stats">
+                                <div class="appointment-stat">
+                                    <div class="appointment-stat-value" id="mq-res-position">-</div>
+                                    <div class="appointment-stat-label">Position</div>
+                                </div>
+                                <div class="appointment-stat">
+                                    <div class="appointment-stat-value" id="mq-res-wait">-</div>
+                                    <div class="appointment-stat-label">Est. Wait</div>
+                                </div>
+                                <div class="appointment-stat">
+                                    <div class="appointment-stat-value" id="mq-res-dist">-</div>
+                                    <div class="appointment-stat-label">Doctor</div>
+                                </div>
+                                <div class="appointment-stat">
+                                    <div class="appointment-stat-value" id="mq-res-time">-</div>
+                                    <div class="appointment-stat-label">Created</div>
+                                </div>
+                            </div>
+                            <div class="appointment-actions" style="margin-top: 20px;">
+                                <button class="btn btn-primary" id="mq-btn-track-my-token" type="button">Track This Token</button>
+                                <button class="btn btn-ghost" id="mq-btn-new-token" type="button">New Token</button>
+                            </div>
+                            <div class="appointment-advice" id="mq-leave-advice">
+                                Leave-time guidance will appear here once your token is created.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="appointment-view mq-view" id="mq-view-track">
+                <div class="appointment-track-layout">
+                    <div class="card card-elevated">
+                        <div class="card-header">
+                            <h3 class="card-title">Track Token</h3>
+                        </div>
+
+                        <div class="track-search-row" style="margin-bottom: 20px;">
+                            <input type="number" id="mq-track-token-input" class="form-input" placeholder="Enter token #" min="1">
+                            <button class="btn btn-primary" id="mq-btn-track" type="button">Track</button>
+                        </div>
+
+                        <div class="card appointment-hidden" id="mq-track-result" style="padding: 20px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+                                <div>
+                                    <div class="form-label">Token</div>
+                                    <div style="font-size: 2rem; font-weight: 800; color: var(--primary);" id="mq-track-token-badge">#1</div>
+                                </div>
+                                <span class="appointment-status waiting" id="mq-track-status-chip">waiting</span>
+                            </div>
+                            <h3 id="mq-track-name" style="margin-bottom: 16px;">-</h3>
+                            <div class="appointment-info-list">
+                                <div class="appointment-info-item"><strong>Reason:</strong> <span id="mq-track-reason">-</span></div>
+                                <div class="appointment-info-item"><strong>Estimated wait:</strong> <span id="mq-track-wait">-</span></div>
+                                <div class="appointment-info-item"><strong>Position in queue:</strong> <span id="mq-track-pos">-</span></div>
+                                <div class="appointment-info-item"><strong>Clinic address:</strong> <span id="mq-track-dist">-</span></div>
+                                <div class="appointment-info-item"><strong>Recommended departure:</strong> <span id="mq-track-leave">-</span></div>
+                                <div class="appointment-info-item"><strong>Joined at:</strong> <span id="mq-track-time">-</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">How It Works</h3>
+                        </div>
+                        <div class="appointment-info-list">
+                            <div class="appointment-info-item">1. Enter your name and visit reason.</div>
+                            <div class="appointment-info-item">2. Capture your current location for distance estimation.</div>
+                            <div class="appointment-info-item">3. Generate a queue token and keep it for tracking.</div>
+                            <div class="appointment-info-item">4. Open the live queue tab anytime to check current waiting load.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="appointment-view mq-view" id="mq-view-live">
+                <div class="card card-elevated">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Live Queue</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 6px;" id="mq-queue-doctor-name">Select a doctor to view the live queue.</p>
+                        </div>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <div class="stat-card" style="min-width: 120px;">
+                                <div class="stat-info">
+                                    <div class="stat-number" id="mq-live-total">0</div>
+                                    <div class="stat-label">Waiting</div>
+                                </div>
+                            </div>
+                            <div class="stat-card" style="min-width: 140px;">
+                                <div class="stat-info">
+                                    <div class="stat-number" id="mq-live-avg-wait">0</div>
+                                    <div class="stat-label">Avg Wait (min)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="appointment-table">
+                            <thead>
+                                <tr>
+                                    <th>Token</th>
+                                    <th>Name</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Position</th>
+                                    <th>Est. Wait</th>
+                                    <th>Clinic Address</th>
+                                    <th>Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mq-queue-tbody">
+                                <tr>
+                                    <td colspan="8" class="appointment-empty">No one in queue yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>MediVault POMIS - Appointment queue integrated into the patient experience.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/book_appointment.js"></script>
+</body>
+</html>

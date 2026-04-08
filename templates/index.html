@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MediVault — Patient-Owned Medical Intelligence System. Your medical data, fully yours. Zero-knowledge healthcare platform with encrypted records and AI-powered insights.">
+    <title>MediVault — Your Medical Data. Fully Yours.</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="landing-navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <div class="brand-icon">🏥</div>
+                MediVault
+            </a>
+            <ul class="navbar-nav" id="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="/login" class="btn btn-ghost btn-sm">Log In</a></li>
+                <li><a href="/register" class="btn btn-primary btn-sm">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                Zero-Knowledge Healthcare Platform
+            </div>
+            <h1>Your Medical Data.<br><span class="text-gradient">Fully Yours.</span></h1>
+            <p class="hero-subtitle">
+                MediVault is a patient-owned medical intelligence system where your health records
+                never leave your device. Encrypted, private, and powered by AI — on your terms.
+            </p>
+            <div class="hero-buttons">
+                <a href="/register" class="btn btn-primary btn-lg">
+                    🚀 Start for Free
+                </a>
+                <a href="#features" class="btn btn-secondary btn-lg">
+                    Learn More →
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Patient Owned</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-value">AES-256</div>
+                    <div class="stat-label">Encryption</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Cloud Storage</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why <span class="text-gradient">MediVault</span>?</h2>
+                <p>A healthcare platform built on trust, transparency, and absolute patient control.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon teal">🔐</div>
+                    <h4>Zero-Knowledge Architecture</h4>
+                    <p>Your medical data is encrypted and stored only on your device. Our servers never see your health records — ever.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon purple">📱</div>
+                    <h4>QR Code Transfer</h4>
+                    <p>Doctors create encrypted prescriptions and share them via QR codes. Simply scan to import — no cloud, no risk.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon pink">🧠</div>
+                    <h4>AI-Powered Insights</h4>
+                    <p>Get plain-language summaries of your medical records with one click. AI runs only when you ask — never automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon blue">🤝</div>
+                    <h4>Consent-Based Sharing</h4>
+                    <p>Share specific records with selected doctors for a stated purpose. Full audit trail of who accessed what and when.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon teal">📊</div>
+                    <h4>Medical Wallet</h4>
+                    <p>All your prescriptions, blood reports, scan results, and doctor notes — organized chronologically in one secure place.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon purple">🛡️</div>
+                    <h4>Complete Audit Trail</h4>
+                    <p>Every data access is logged with timestamps, doctor info, and purpose. You always know who saw your data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="features" id="how-it-works" style="padding-bottom: 80px;">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It <span class="text-gradient">Works</span></h2>
+                <p>A simple, secure flow from doctor to patient.</p>
+            </div>
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="feature-card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 16px;">👨‍⚕️</div>
+                    <h4>1. Doctor Creates Record</h4>
+                    <p>The doctor fills in your diagnosis, medications, and test results using a structured form.</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 16px;">📲</div>
+                    <h4>2. Encrypted QR Generated</h4>
+                    <p>The record is encrypted client-side and encoded into a QR code. Nothing is stored on the server.</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 16px;">📷</div>
+                    <h4>3. Patient Scans & Stores</h4>
+                    <p>You scan the QR, decrypt the data, and it's saved locally on your device in your Medical Wallet.</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 16px;">🧠</div>
+                    <h4>4. AI Summary On-Demand</h4>
+                    <p>Click "Summarize with AI" on any record to get a plain-language explanation of your health data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 MediVault — Patient-Owned Medical Intelligence System. Built with privacy-first architecture.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        // Redirect if already logged in
+        onReady(() => {
+            App.redirectIfAuth();
+            App.initNavbar();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review medical checkup analyses stored in your MediVault.">
+    <title>Medical Checkups â€” MediVault</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="/patient/dashboard" class="navbar-brand">
+                <div class="brand-icon">ðŸ¥</div>
+                MediVault
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/patient/dashboard" style="color: var(--text-secondary); font-size: 0.85rem;">â† Back to Dashboard</a></li>
+                <li><span style="color: var(--text-secondary); font-size: 0.85rem;">ðŸ‘‹ <span id="nav-user-name">Patient</span></span></li>
+                <li><a href="#" data-logout class="btn btn-ghost btn-sm">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard" id="medical-checkups-page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Medical Checkup Records</h1>
+                <p>Review wellness checkups, periodic assessments, and preventive health analyses stored on your device.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Stored Checkups</h3>
+                </div>
+                <div id="medical-checkups-container">
+                    <div class="skeleton" style="height: 100px; margin-bottom: 16px;"></div>
+                    <div class="skeleton" style="height: 100px; margin-bottom: 16px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>MediVault POMIS â€” All data stored locally on your device. ðŸ”</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/db.js"></script>
+    <script src="/static/js/patient.js"></script>
+</body>
+</html>
